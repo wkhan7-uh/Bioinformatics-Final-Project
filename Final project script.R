@@ -400,3 +400,35 @@ p + scale_fill_manual(values = cols)
 # was replaced with group.by = "condition".
 # This allows direct comparison of the three experimental conditions.
 
+
+# Step 8:Now doing the same analysis with cDC2 populaiton
+
+# Visualise HLA and CD1D gene expression in cDC2 cells.
+# Examine classical MHC class I, non-classical MHC class I,
+# MHC class II and CD1D expression across experimental conditions.
+
+# Check the experimental condition labels in the cDC2 object.
+table(cDC2$condition)
+
+# Set the active cell identities according to experimental condition.
+Idents(cDC2) <- "condition"
+
+# Create the stacked violin plot of HLA and CD1D gene expression.
+p2 <- VlnPlot(
+  cDC2,
+  features = c(
+    "HLA-A", "HLA-B", "HLA-C",
+    "HLA-E", "HLA-F", "HLA-G",
+    "HLA-DRA", "HLA-DRB1",
+    "HLA-DPA1", "HLA-DPB1",
+    "CD1D"
+  ),
+  group.by = "condition",
+  stack = TRUE,
+  flip = TRUE,
+  fill.by = "ident",
+  layer = "X"
+)
+
+# Apply the experimental condition colours to the violin plot.
+p2 + scale_fill_manual(values = cols)
