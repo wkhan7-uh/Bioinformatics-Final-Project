@@ -432,3 +432,59 @@ p2 <- VlnPlot(
 
 # Apply the experimental condition colours to the violin plot.
 p2 + scale_fill_manual(values = cols)
+
+# Looking at the non multiple non classical antigen molecules and create graphs
+
+p2 <- VlnPlot(
+  cDC2,
+  features = c(
+    "HLA-E", "HLA-F",
+    "CD1A", "CD1B", "CD1C",
+    "CD1D", "MR1"
+  ),
+  group.by = "condition",
+  stack = TRUE,
+  flip = TRUE,
+  fill.by = "ident",
+  layer = "X"
+)
+p2 + scale_fill_manual(values = cols)
+
+# Save the graph as high-resolution PNG.
+ggsave(
+  "C:/Users/wisha/OneDrive/Desktop/Bioinformatic/Bioinformatics Final Project/cDC2_violin.png",
+  plot = p2,
+  width = 10,
+  height = 8,
+  dpi = 300,
+  bg = "white"
+)
+
+# Doing the same process for cDC1
+
+p2 <- VlnPlot(
+  cDC1,
+  features = c(
+    "HLA-E", "HLA-F",
+    "CD1A", "CD1B", "CD1C",
+    "CD1D", "MR1"
+  ),
+  group.by = "condition",
+  stack = TRUE,
+  flip = TRUE,
+  fill.by = "ident",
+  layer = "X"
+)
+p2 + scale_fill_manual(values = cols)
+
+# Save the graph as high-resolution PNG.
+ggsave(
+  "C:/Users/wisha/OneDrive/Desktop/Bioinformatic/Bioinformatics Final Project/cDC1_violin.png",
+  plot = p2,
+  width = 10,
+  height = 8,
+  dpi = 300,
+  bg = "white"
+)
+
+
