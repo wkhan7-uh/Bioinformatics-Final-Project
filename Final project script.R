@@ -330,8 +330,7 @@ table(cDC1$condition)
 cols <- c(
   "Lean" = "#878787",
   "Obese" = "#518db6",
-  "Weightloss" = "#94cc73"
-)
+  "Weightloss" = "#94cc73")
 
 # Set the active cell identities according to experimental condition.
 Idents(cDC1) <- "condition"
@@ -418,8 +417,7 @@ p2 <- VlnPlot(
   cDC2,
   features = c(
     "HLA-A", "HLA-B", "HLA-C",
-    "HLA-E", "HLA-F", "HLA-G",
-    "HLA-DRA", "HLA-DRB1",
+    "HLA-E", "HLA-F","HLA-DRA", "HLA-DRB1",
     "HLA-DPA1", "HLA-DPB1",
     "CD1D"
   ),
@@ -431,7 +429,10 @@ p2 <- VlnPlot(
 )
 
 # Apply the experimental condition colours to the violin plot.
-p2 + scale_fill_manual(values = cols)
+p2 <- p2 + scale_fill_manual(values = cols)
+
+# Display the graph in RStudio.
+print(p2)
 
 # Looking at the non multiple non classical antigen molecules and create graphs
 
@@ -448,11 +449,13 @@ p2 <- VlnPlot(
   fill.by = "ident",
   layer = "X"
 )
-p2 + scale_fill_manual(values = cols)
+p2 <- p2 + scale_fill_manual(values = cols)
+
+print(p2)
 
 # Save the graph as high-resolution PNG.
 ggsave(
-  "C:/Users/wisha/OneDrive/Desktop/Bioinformatic/Bioinformatics Final Project/cDC2_violin.png",
+  "C:/Users/wisha/OneDrive/Desktop/Bioinformatic/Bioinformatics Final Project/cDC2_nonclassical.png",
   plot = p2,
   width = 10,
   height = 8,
@@ -475,16 +478,75 @@ p2 <- VlnPlot(
   fill.by = "ident",
   layer = "X"
 )
-p2 + scale_fill_manual(values = cols)
+p2 <- p2 + scale_fill_manual(values = cols)
+
+print(p2)
 
 # Save the graph as high-resolution PNG.
 ggsave(
-  "C:/Users/wisha/OneDrive/Desktop/Bioinformatic/Bioinformatics Final Project/cDC1_violin.png",
+  "C:/Users/wisha/OneDrive/Desktop/Bioinformatic/Bioinformatics Final Project/cDC1_nonclassical.png",
   plot = p2,
   width = 10,
   height = 8,
   dpi = 300,
   bg = "white"
 )
+
+# Now looking at the classical MHCI and MHCII genes in cDC2s
+
+p2 <- VlnPlot(
+  cDC2,
+  features = c(
+    "HLA-A", "HLA-B", "HLA-C",
+    "HLA-DRA", "HLA-DRB1", "HLA-DQA1",
+    "HLA-DQB1", "HLA-DPA1", "HLA-DPB1"
+  ),
+  group.by = "condition",
+  stack = TRUE,
+  flip = TRUE,
+  fill.by = "ident",
+  layer = "X"
+)
+p2 <- p2 + scale_fill_manual(values = cols)
+
+# Save the graph as high-resolution PNG.
+ggsave(
+  "C:/Users/wisha/OneDrive/Desktop/Bioinformatic/Bioinformatics Final Project/cDC2_classical.png",
+  plot = p2,
+  width = 10,
+  height = 8,
+  dpi = 300,
+  bg = "white"
+)
+
+# Doing the same with cDC1
+
+p2 <- VlnPlot(
+  cDC1,
+  features = c(
+    "HLA-A", "HLA-B", "HLA-C",
+    "HLA-DRA", "HLA-DRB1", "HLA-DQA1",
+    "HLA-DQB1", "HLA-DPA1", "HLA-DPB1"
+  ),
+  group.by = "condition",
+  stack = TRUE,
+  flip = TRUE,
+  fill.by = "ident",
+  layer = "X"
+)
+p2 <- p2 + scale_fill_manual(values = cols)
+
+print(p2)
+
+# Save the graph as high-resolution PNG.
+ggsave(
+  "C:/Users/wisha/OneDrive/Desktop/Bioinformatic/Bioinformatics Final Project/cDC1_classical.png",
+  plot = p2,
+  width = 10,
+  height = 8,
+  dpi = 300,
+  bg = "white"
+)
+
 
 
