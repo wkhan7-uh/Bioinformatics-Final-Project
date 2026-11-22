@@ -548,5 +548,50 @@ ggsave(
   bg = "white"
 )
 
+# Costimulatory molecule gene expression in cDC1
 
+p2 <- VlnPlot(
+  cDC1,
+  features = c(
+    "CD40", "CD86", "CD80", "CD70", "ICOSLG"),
+  group.by = "condition",
+  stack = TRUE,
+  flip = TRUE,
+  fill.by = "ident",
+  layer = "X"
+)
+p2 <- p2 + scale_fill_manual(values = cols)
 
+print(p2)
+
+ggsave(
+  "C:/Users/wisha/OneDrive/Desktop/Bioinformatic/Bioinformatics Final Project/cDC1_costim.png",
+  plot = p2,
+  width = 10,
+  height = 8,
+  dpi = 300,
+  bg = "white"
+)
+# Costimulatory molecule for cDC2
+p2 <- VlnPlot(
+  cDC2,
+  features = c(
+    "CD40", "CD86", "CD80", "CD70", "ICOSLG"),
+  group.by = "condition",
+  stack = TRUE,
+  flip = TRUE,
+  fill.by = "ident",
+  layer = "X"
+)
+p2 <- p2 + scale_fill_manual(values = cols)
+
+print(p2)
+
+ggsave(
+  "C:/Users/wisha/OneDrive/Desktop/Bioinformatic/Bioinformatics Final Project/cDC2_costim.png",
+  plot = p2,
+  width = 10,
+  height = 8,
+  dpi = 300,
+  bg = "white"
+)
