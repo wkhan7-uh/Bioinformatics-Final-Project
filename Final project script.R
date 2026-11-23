@@ -1,8 +1,8 @@
-# My aim for the final project is to compair the gene expression of antigen presentating 
+# My aim for the final project is to compare the gene expression of antigen presentation 
 # molecules between different diet groups mainly lean and obese. The organisms I am selecting 
 # and comparing my RNA single cell sequencing data are mice (data from our lab) 
 # and human RNA single nucleus single cell sequencing (public data set downloaded).
-# My goal is to identify changes/pattern in antigen presenation in both mice and human adipose 
+# My goal is to identify changes/pattern in antigen presentation in both mice and human adipose 
 # tissue. I have created a folder name final project and added all my data set and R in it 
 # to make it easier for accessing, loading data and saving data. 
 # I will proceed with this project by analyzing data step wise as follows:
@@ -11,15 +11,14 @@
 ##############################Mice data analysis############################################
 ###############################Breakdown of step#############################################
 
-# Dataset used is single cell RNA sequencing from ully integrated Seurat v4 R data object are 
+# Dataset used is single cell RNA sequencing from fully integrated Seurat v4 R data object are 
 # Available via the NCBI GEO with the primary accession code GSE182233
 # Main groups of interest:
 # Lean  - mice with low fat diet.
 # Obese - mice fed high fat diet to make obese
 # WL    - mice after weight loss.
-# WC    - mice with weight loss and weight regain
 # Aim of analysis:
-# To explore  non classical MHC gene expression in cDC1, cDC2 and moDC subset
+# To explore  non classical MHC gene expression in cDC1 and cDC2 subset
 # between the different groups in adipose tissue
 
 # Step 1: Load libraries
@@ -92,7 +91,7 @@ DefaultAssay(data.integrated_reduced)<- "RNA"
 cDC1<- subset(data.integrated_reduced, highlevel3=="cDC1"|highlevel3== "Cycling cDC1"|highlevel3== "Activated cDC1")
 
 cDC2<- subset(data.integrated_reduced, highlevel3=="cDC2"|highlevel3== "Cycling cDC2"|highlevel3== "Activated cDC2")
-moDC <- subset(data.integrated_reduced, highlevel3== "moDCs")
+
 
 #Step 9: MHC-I expression in cDC1, cDC2 and moDCs.
 
@@ -126,7 +125,7 @@ VlnPlot(moDC, features = c("H2-M3","H2-Q4", "H2-Q6", "H2-Q7", "H2-T22", "H2-T23"
 # Obese - individuals with obesity.
 # WL    - individuals after weight loss.
 # Aim of analysis:
-# To explore  non classical MHC gene expression in cDC1, cDC2 and moDC subset
+# To explore  non classical MHC gene expression in cDC1 and cDC2
 # between the different groups in adipose tissue
 
 # Step 1: load libraries and dataset 
