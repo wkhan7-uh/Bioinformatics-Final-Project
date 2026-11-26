@@ -637,3 +637,35 @@ dc_percentages <- sweep(dc_counts, 2, immune_counts, "/") * 100
 # Display results
 round(dc_percentages, 2)
 
+# Create the graph directly from dc_percentages
+p<-ggplot(as.data.frame(as.table(dc_percentages)),
+       aes(x = Var2, y = Freq, fill = Var2)) +
+  
+  geom_bar(stat = "identity", position = "dodge") +
+  
+  facet_wrap(~Var1) +
+  
+  scale_fill_manual(values = cols) +
+  
+  labs(
+    title = "cDC1 and cDC2 among total immune cells",
+    x = "Condition",
+    y = "Percentage of immune cells (%)",
+    fill = "Condition"
+  ) +
+  
+  theme_classic()
+
+p
+
+# Save graph to your Bioinformatics Final Project folder
+# Save the graph
+ggsave(
+  filename = "C:/Users/wisha/OneDrive/Desktop/Bioinformatic/Bioinformatics Final Project/cDC1_cDC2_immune_percentages.png",
+  plot = p,
+  device = "png",
+  width = 9,
+  height = 6,
+  units = "in",
+  dpi = 300
+)
