@@ -594,3 +594,46 @@ ggsave(
   dpi = 300,
   bg = "white"
 )
+
+# Doing some additional analysis for more information
+# Along with gene expression, I will calculate the percentage of 
+# DC population compared with other immune cells in the adipose tissue
+
+# Count cells in each broad cell type
+table(data.miranda$cell_type_level1)
+
+# Select all immune cells
+immune <- subset(
+  data.miranda,
+  subset = cell_type_level1 %in% c("APC", "Myeloid", "Lymphoid", "Mast")
+)
+
+# Count immune cells in each condition
+table(immune$condition)
+
+# Now we have to organise DC counts for that, I am creating a separate column which can put 
+# cDC1 and cDC2 names for ease in counting
+# Create the DC_subtype column
+data.dc$DC_subtype <- NA
+
+# Label MYE4 as cDC2
+data.dc$DC_subtype[data.dc$cell_state == "MYE4"] <- "cDC2"
+
+# Label MYE9 as cDC1
+data.dc$DC_subtype[data.dc$cell_state == "MYE9"] <- "cDC1"
+
+# Check the labels
+table(data.dc$DC_subtype)
+
+# Now to calculating percentage of cDC1 and cDC2 need to organise total immune count 
+immune_counts <- table(immune$condition)
+
+# Count cDC1 and cDC2 in each condition
+dc_counts <- table(data.dc$DC_subtype, data.dc$condition)
+
+# Calculate percentages
+dc_percentages <- sweep(dc_counts, 2, immune_counts, "/") * 100
+
+# Display results
+round(dc_percentages, 2)
+
